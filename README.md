@@ -1,5 +1,7 @@
 # autclis
 
+**English** | [Español](README.es.md)
+
 [![Latest release](https://img.shields.io/github/v/release/saidabel26/autclis)](https://github.com/saidabel26/autclis/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
@@ -72,37 +74,6 @@ If a signal does not appear within the **Signal wait limit** set in Settings (30
 - Errors, if any: `%APPDATA%\autclis\error.log`
 
 Nothing is sent over the network.
-
-## Build from source
-
-Requires Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
-
-```powershell
-dotnet build
-dotnet run
-```
-
-To build the self-contained portable executable (`dist\win-x64\autclis.exe`):
-
-```powershell
-.\scripts\Publish-Windows.ps1
-```
-
-Add `-Installer` to also build `autclis-setup.exe` (requires [Inno Setup 6](https://jrsoftware.org/isinfo.php)). `.\scripts\New-DesktopShortcut.ps1` creates a desktop shortcut to the portable build.
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for how the code is organized.
-
-## Releasing
-
-1. Update `<Version>` in `autclis.csproj`.
-2. Push a tag with the same version:
-
-   ```powershell
-   git tag v0.1.0
-   git push origin v0.1.0
-   ```
-
-GitHub Actions builds the installer and the portable executable and publishes a release with both files and `SHA256SUMS.txt`.
 
 ## License
 

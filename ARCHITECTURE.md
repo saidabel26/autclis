@@ -21,6 +21,8 @@ Build and distribution:
 | `installer/autclis.iss` | Inno Setup script for the per-user installer (Start menu and desktop shortcuts, uninstaller). |
 | `.github/workflows/release.yml` | On a `v*` tag, builds both files and publishes a GitHub release with their SHA-256 hashes. |
 
+Development: `dotnet build` and `dotnet run` (Windows, .NET 10 SDK). To publish a new version, update `<Version>` in `autclis.csproj`, commit, and push a matching tag (for example `git tag v0.2.0` and `git push origin v0.2.0`).
+
 This is object-oriented design: each class encapsulates one concept and responsibility. It also applies separation of concerns and composition, without using a complex pattern for its own sake.
 
 As the application grows, the next step is to move state and commands out of `MainWindow` into WPF MVVM ViewModels; native and file services can then be injected without changing the macro format.
