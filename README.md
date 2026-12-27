@@ -1,80 +1,75 @@
 # autclis
 
-**English** | [Español](README.es.md)
+**Español** | [English](README.en.md)
 
-[![Latest release](https://img.shields.io/github/v/release/saidabel26/autclis)](https://github.com/saidabel26/autclis/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
+[![Última versión](https://img.shields.io/github/v/release/saidabel26/autclis?label=versi%C3%B3n)](https://github.com/saidabel26/autclis/releases/latest)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+![Windows 10/11](https://img.shields.io/badge/plataforma-Windows%2010%20%7C%2011-0078D6)
 
-A small Windows app to auto-click and to record and replay keyboard and mouse macros ("behaviors"), with optional on-screen detection so a macro can wait for something to appear instead of relying on fixed delays.
+Una pequeña app para Windows que hace clics automáticos y graba y reproduce macros de teclado y mouse ("comportamientos"), con detección en pantalla opcional para que una macro espere a que aparezca algo en lugar de depender de tiempos fijos.
 
-> Transparency: this project was created entirely with AI from its author's requirements and decisions.
+> Transparencia: este proyecto se creó completamente con IA a partir de los requisitos y decisiones de su autor.
 
-<p align="center">
-  <img src="docs/images/auto-click.png" alt="Auto click tab" width="380">
-  <img src="docs/images/behaviors.png" alt="Behaviors tab" width="380">
-</p>
+## Descarga
 
-## Download
+Descarga la última versión desde la [**página de Releases**](https://github.com/saidabel26/autclis/releases/latest):
 
-Get the latest version from the [**Releases page**](https://github.com/saidabel26/autclis/releases/latest):
-
-| File | What it is |
+| Archivo | Qué es |
 | --- | --- |
-| [**autclis-setup.exe**](https://github.com/saidabel26/autclis/releases/latest/download/autclis-setup.exe) (recommended) | Installer. Installs for your user only (no administrator rights), adds autclis to the Start menu and, optionally, the desktop, and can be uninstalled from **Settings → Apps**. |
-| [**autclis.exe**](https://github.com/saidabel26/autclis/releases/latest/download/autclis.exe) | Portable version. No installation: put it anywhere and double-click it. |
+| [**autclis-setup.exe**](https://github.com/saidabel26/autclis/releases/latest/download/autclis-setup.exe) (recomendado) | Instalador. Se instala solo para tu usuario (sin permisos de administrador), agrega autclis al menú Inicio y, si quieres, al escritorio, y se desinstala desde **Configuración → Aplicaciones**. |
+| [**autclis.exe**](https://github.com/saidabel26/autclis/releases/latest/download/autclis.exe) | Versión portable. Sin instalar: ponla donde quieras y ábrela con doble clic. |
 
-Requirements: Windows 10 or 11 (64-bit). Nothing else is needed; the .NET runtime is included.
+Requisitos: Windows 10 u 11 (64 bits). No necesitas nada más; el entorno de .NET viene incluido.
 
-**Windows SmartScreen:** releases are not code-signed yet, so Windows may show *"Windows protected your PC"* the first time. Click **More info → Run anyway**. You can confirm the file is the official one by checking its hash, as described in [SECURITY.md](SECURITY.md).
+**Windows SmartScreen:** las versiones todavía no están firmadas digitalmente, así que Windows puede mostrar *"Windows protegió su PC"* la primera vez. Haz clic en **Más información → Ejecutar de todos modos**. Puedes confirmar que el archivo es el oficial revisando su hash, como se explica en [SECURITY.md](SECURITY.md).
 
-## Features
+## Funciones
 
-**Auto click**
-- Left or right click every N milliseconds, seconds, minutes, or hours.
-- A fixed number of repeats (1–100) or infinite, with a configurable start countdown.
+**Auto clic**
+- Clic izquierdo o derecho cada N milisegundos, segundos, minutos u horas.
+- Un número fijo de repeticiones (1–100) o infinitas, con cuenta regresiva configurable antes de empezar.
 
-**Behaviors (macros)**
-- Record keyboard keys, mouse buttons, wheel, and cursor movement, then replay them once, several times, or in a loop.
-- Timing is replayed with about 1 ms precision, including the pause between your last action and the moment you stopped recording (useful to wait for animations before the next loop).
-- Each recording is saved as a local `.autclis` file (JSON) in a folder you choose.
+**Comportamientos (macros)**
+- Graba teclas, botones del mouse, rueda y movimiento del cursor, y reprodúcelos una vez, varias veces o en bucle.
+- Los tiempos se reproducen con una precisión de alrededor de 1 ms, incluida la pausa entre tu última acción y el momento en que detuviste la grabación (útil para esperar animaciones antes de la siguiente vuelta).
+- Cada grabación se guarda como un archivo local `.autclis` (JSON) en la carpeta que elijas.
 
-**Detection (optional)**
-- Turn on the **Detection** switch in the Behaviors tab to make a behavior wait for something on screen (a prompt, a button, a bar) instead of a fixed delay. See [Using detection](#using-detection).
+**Detección (opcional)**
+- Activa el interruptor **Detección** en la pestaña Comportamientos para que un comportamiento espere a que aparezca algo en pantalla (un aviso, un botón, una barra) en lugar de una espera fija. Mira [Cómo usar la detección](#cómo-usar-la-detección).
 
 **General**
-- Five global hotkeys, all configurable in **Settings** by clicking a field and pressing a combination.
-- English and Spanish interface, 10 color palettes, a compact mode, and an always-on-top window.
+- Cinco atajos globales, todos configurables en **Ajustes** haciendo clic en un campo y pulsando la combinación.
+- Interfaz en inglés y español, 10 paletas de color, modo compacto y ventana siempre visible encima de las demás.
 
-| Action | Default hotkey |
+| Acción | Atajo por defecto |
 | --- | --- |
-| Start / stop auto click | Ctrl+F6 |
-| Start recording | Ctrl+F7 |
-| Stop recording | Ctrl+F8 |
-| Play / stop behavior | Ctrl+F9 |
-| Capture signal | Ctrl+F10 |
+| Iniciar / detener auto clic | Ctrl+F6 |
+| Iniciar grabación | Ctrl+F7 |
+| Detener grabación | Ctrl+F8 |
+| Reproducir / detener comportamiento | Ctrl+F9 |
+| Capturar señal | Ctrl+F10 |
 
-## Using detection
+## Cómo usar la detección
 
-1. Set a recordings folder in **Settings**, then start recording in **Behaviors**.
-2. When something you want to wait for appears on screen, press **Capture signal** (Ctrl+F10). autclis takes a screenshot and marks that moment; the recording keeps going. You can do this several times.
-3. Stop the recording. For each mark, autclis shows the screenshot inside its window: drag a rectangle over the part to wait for (choose something that does not change, such as a label) and pick what happens when it appears:
-   - **Wait, then continue as recorded** — plays the rest of the recording as recorded, starting when the signal appears. Works for any macro.
-   - **Click while visible** — replaces your burst of clicks with clicks at the same rhythm for as long as the signal is visible. Made for rapid-click minigames.
-4. Turn on **Detection** and play the behavior.
+1. Elige una carpeta para las grabaciones en **Ajustes** y empieza a grabar en **Comportamientos**.
+2. Cuando aparezca en pantalla algo que quieras esperar, pulsa **Capturar señal** (Ctrl+F10). autclis toma una captura y marca ese momento; la grabación sigue. Puedes hacerlo varias veces.
+3. Detén la grabación. Por cada marca, autclis muestra la captura dentro de su ventana: arrastra un rectángulo sobre la parte que quieres esperar (elige algo que no cambie, como un texto) y elige qué pasa cuando aparezca:
+   - **Esperar y seguir como se grabó**: reproduce el resto de la grabación tal como se grabó, desde que aparece la señal. Sirve para cualquier macro.
+   - **Clics mientras se vea**: reemplaza tu ráfaga de clics por clics al mismo ritmo mientras la señal siga visible. Pensado para minijuegos de clics rápidos.
+4. Activa **Detección** y reproduce el comportamiento.
 
-For a recording that was made without marks, press Capture signal outside a recording while the signal is visible: it is placed at the recording's longest pause.
+Para una grabación hecha sin marcas, pulsa Capturar señal fuera de una grabación mientras se vea la señal: se colocará en la pausa más larga de la grabación.
 
-If a signal does not appear within the **Signal wait limit** set in Settings (30 seconds by default, up to 999 hours), that loop is cut and the next one starts. Keep the autclis window from covering the area of the signal.
+Si una señal no aparece dentro del **Límite de espera de señal** configurado en Ajustes (30 segundos por defecto, hasta 999 horas), esa vuelta se corta y empieza la siguiente. Procura que la ventana de autclis no tape la zona de la señal.
 
-## Where your data is stored
+## Dónde se guardan tus datos
 
-- Settings: `%APPDATA%\autclis\settings.json`
-- Recordings: the folder chosen in Settings (`.autclis` files)
-- Errors, if any: `%APPDATA%\autclis\error.log`
+- Ajustes: `%APPDATA%\autclis\settings.json`
+- Grabaciones: la carpeta elegida en Ajustes (archivos `.autclis`)
+- Errores, si los hay: `%APPDATA%\autclis\error.log`
 
-Nothing is sent over the network.
+No se envía nada por internet.
 
-## License
+## Licencia
 
-[MIT](LICENSE). Use automation only where it is allowed, including the rules of any game or service you use it with.
+[MIT](LICENSE). Usa la automatización solo donde esté permitido, incluidas las reglas de cualquier juego o servicio con el que la uses.
